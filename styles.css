@@ -1,0 +1,89 @@
+/* Taniti Tourism – minimal, responsive, wireframe-style (updated for Part D changes) */
+:root{
+  --bg:#fff; --ink:#111; --muted:#555; --line:#e5e5e5; --accent:#0a7; --max:1100px;
+  --radius:16px; --space:clamp(12px,2vw,20px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font:16px/1.5 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+.container{width:min(100%, var(--max)); margin-inline:auto; padding:0 var(--space)}
+header{border-bottom:1px solid var(--line); position:sticky; top:0; background:#fff; z-index:10}
+
+.skip-link{position:absolute; left:-9999px}
+.skip-link:focus{left:var(--space); top:var(--space); background:#000; color:#fff; padding:8px 12px; border-radius:8px}
+
+.brand{display:flex; gap:8px; align-items:center; font-weight:700}
+nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+.nav-links{display:flex; gap:14px; flex-wrap:wrap}
+.nav-links a{
+  text-decoration:none; color:var(--ink); padding:10px 14px; /* larger touch target */
+  border-radius:12px; border:1px dashed #ddd
+}
+.nav-links a[aria-current="page"]{border-color:var(--accent); color:var(--accent); font-weight:600}
+.nav-links a:focus{outline:2px solid var(--accent); outline-offset:2px}
+
+/* HERO */
+.hero{border-bottom:1px solid var(--line); padding:clamp(24px,6vw,64px) 0}
+.hero .frame{
+  border:2px dashed #bbb; border-radius:var(--radius);
+  height:clamp(180px, 40vw, 420px); display:grid; place-items:center; color:#999; text-align:center
+}
+.hero h1{margin:16px 0 8px; font-size:clamp(28px, 4vw, 44px)}
+.hero p{margin:0; color:var(--muted)}
+.cta{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+.button{
+  display:inline-block; padding:12px 18px; min-height:44px; /* mobile-friendly */
+  border-radius:999px; border:1px solid var(--ink);
+  text-decoration:none; color:var(--ink); background:#f7f7f7
+}
+.button.primary{background:#eafff6; border-color:var(--accent); color:#064}
+.button.block{display:inline-flex; align-items:center; justify-content:center; min-width:220px}
+
+/* SECTIONS */
+.section{padding:40px 0; border-bottom:1px solid var(--line)}
+.section h2{margin:0 0 12px 0; font-size:clamp(22px,2.5vw,32px)}
+.lead{color:var(--muted); margin-bottom:18px}
+.divider{height:1px; background:var(--line); margin:16px 0} /* NEW divider */
+
+/* LAYOUT GRIDS */
+.grid{display:grid; gap:16px}
+.grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width: 800px){ .grid.cols-3{grid-template-columns:1fr 1fr} }
+@media (max-width: 560px){ .grid.cols-3,.grid.cols-2{grid-template-columns:1fr} }
+
+/* CARDS + PLACEHOLDER */
+.card{
+  border:2px dashed #bbb; border-radius:var(--radius); padding:14px; background:#fafafa
+}
+.placeholder{
+  border:2px dashed #ddd; border-radius:10px; height:150px; display:grid; place-items:center; color:#aaa; margin-bottom:10px
+}
+
+/* KEY-VISUAL SPLIT */
+.kv{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+@media (max-width: 780px){ .kv{grid-template-columns:1fr} }
+
+/* QUICK LINKS (NEW) */
+.quick-links{display:flex; gap:12px; flex-wrap:wrap}
+.quick-links .button{border-style:dashed}
+
+/* CATEGORY GROUPS (NEW for Explore) */
+.category-group{margin-top:10px}
+.category-group h3{margin:0 0 10px 0; font-size:clamp(18px,2vw,24px); color:#222}
+
+/* FOOTER (updated) */
+footer.section{padding:32px 0}
+.footer{display:grid; gap:14px; color:var(--muted)}
+.footer .row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.footer strong{color:#222}
+.footer small{color:#666; font-size:0.95rem}
+.footer .nav{display:flex; gap:10px; flex-wrap:wrap}
+.footer .nav a{color:#444; text-decoration:none; border-bottom:1px dotted #bbb; padding-bottom:2px}
+.footer .nav a:focus{outline:2px solid var(--accent); outline-offset:2px}
+
+/* MAP PLACEHOLDER SMALL (NEW) */
+.map-sm{height:120px}
